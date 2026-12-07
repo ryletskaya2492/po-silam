@@ -1,0 +1,53 @@
+import { useState } from "react";
+import { asset } from "../assets";
+
+const questions = [
+  ["А если я упаду", "Бывает! Особенно когда впервые пробуешь ролики, скалолазание или другой непривычный спорт.", "imgRectangle10.webp", "Группа на занятии в светлом спортивном зале"],
+  ["А если я все перепутаю", "На первом занятии можно переспросить и повторить движение вместе с тренером. Заранее знать правила не нужно.", "faq-question-2.png", "Группа повторяет танцевальные движения в светлом зале"],
+  ["А если у меня не получится с первого раза", "Первое занятие — возможность познакомиться со спортом. Попробуйте в своём темпе и решите, хочется ли вернуться.", "faq-question-3.png", "Группа на занятии с ракетками в спортивном зале"],
+  ["А если мне не хватит подготовки", "Выберите занятие для начинающих и предупредите тренера, что пробуете впервые. Нагрузку можно подобрать под себя.", "faq-question-4.png", "Игроки отдыхают у сетки на открытой площадке"],
+];
+
+export function Accordion() {
+  const [open, setOpen] = useState<number[]>([0]);
+  return (
+    <>
+      <h2 className="faq-heading">Ладно, но есть одно но..</h2>
+      <div className="faq-list">
+        {questions.map(([question, answer, photo, description], index) => {
+          const expanded = open.includes(index);
+          const id = `faq-answer-${index}`;
+          const split = question.lastIndexOf(" ") + 1;
+          return (
+            <article key={question} className="faq-item" data-open={expanded}
+              style={{ borderImageSource: `url(${asset(`imgVector${[31, 32, 33, 31][index]}.svg`)})` }}>
+              <div className="faq-row">
+                <span className="faq-number" aria-hidden="true">0{index + 1}</span>
+                <h3>
+                  <button type="button" aria-expanded={expanded} aria-controls={id} aria-label={`${question}?`} onClick={() => {
+                    setOpen(current => current.includes(index) ? current.filter(i => i !== index) : [...current, index]);
+                  }}>
+                    {question.slice(0, split)}
+                    <span className="faq-ending">
+                      {question.slice(split)}
+                      <span className="faq-mark" data-variant={index} aria-hidden="true">?</span>
+                    </span>
+                    <img alt="" className="faq-arrow" src={asset("imgVector37.svg")} />
+                  </button>
+                </h3>
+              </div>
+              <div id={id} className="faq-answer" aria-hidden={!expanded}>
+                <div>
+                  <p>{answer}</p>
+                  <div className="faq-photo" data-preframed={index !== 0}>
+                    <img src={asset(photo)} alt={description} loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </>
+  );
+}

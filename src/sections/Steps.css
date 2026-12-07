@@ -1,0 +1,32 @@
+#kak-rabotaem { --section-left: 0px; --section-width: 1440px; height: 1014px; margin-bottom: 45px; }
+.steps-layer-1 { word-break: break-word; position: absolute; font-family: var(--mono); font-weight: 400; line-height: normal; left: 39px; font-style: normal; color: #1a1a1a; font-size: 18px; text-align: justify; text-wrap: pretty; top: 52px; letter-spacing: -0.54px; white-space: nowrap; }
+.steps-layer-2 { word-break: break-word; position: absolute; font-family: var(--mono); font-weight: 400; line-height: normal; left: 55px; font-style: normal; color: #1a1a1a; font-size: 18px; text-align: justify; text-wrap: pretty; top: 64px; letter-spacing: -0.54px; white-space: nowrap; }
+.steps-layer-3 { position: absolute; display: flex; height: 275px; align-items: center; justify-content: center; left: 1408px; top: 567px; width: 0; }
+.steps-layer-4 { flex: none; rotate: 90deg; }
+.steps-layer-5 { height: 0; position: relative; width: 275px; }
+.steps-layer-6 { position: absolute; inset: -0.5px -0.18%; }
+.steps-layer-7 { display: block; max-width: none; width: 100%; height: 100%; }
+.steps-layer-8 { position: absolute; height: 29.5px; left: 745.5px; top: 1238.67px; width: 56.5px; }
+.steps-layer-9 { position: absolute; inset: -1.7% -0.89%; }
+.steps-layer-10 { display: block; max-width: none; width: 100%; height: 100%; }
+.steps-layer-11 { position: absolute; background: #edf1fb; height: 92.296px; left: 707px; overflow: clip; border-radius: 16.781px; top: 209px; width: 265px; }
+.steps-layer-12 { position: absolute; height: 69.921px; left: 11.19px; border-radius: 5.594px; top: 11.19px; width: 78.311px; }
+.steps-layer-13 { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: 5.594px; }
+.steps-layer-14 { position: absolute; height: 149.36%; left: 0; max-width: none; top: -24.68%; width: 100%; }
+.steps-layer-15 { word-break: break-word; position: absolute; align-content: stretch; display: flex; flex-direction: column; gap: 3.384px; align-items: flex-start; line-height: 0; left: 95.09px; color: #3e3e3e; font-size: 11.187px; top: 11.19px; }
+.steps-layer-16 { display: flex; flex-direction: column; font-family: var(--system); font-weight: 590; height: 12px; justify-content: center; position: relative; flex-shrink: 0; width: 95.792px; }
+.steps-layer-17 { line-height: 1.1; }
+.steps-layer-18 { display: flex; flex-direction: column; font-family: var(--system); font-weight: 400; height: 12px; justify-content: center; position: relative; flex-shrink: 0; width: 92.995px; }
+.steps-layer-19 { line-height: 1.1; }
+.steps-layer-20 { position: absolute; background: var(--green,#55863d); align-content: stretch; display: flex; height: 16.082px; align-items: center; justify-content: center; left: 95.09px; padding-inline: 11.187px; padding-block: 3.496px; border-radius: 6992.085px; top: 65.03px; width: 66.425px; }
+.steps-layer-21 { word-break: break-word; display: flex; flex-direction: column; font-family: var(--system); font-weight: 400; justify-content: center; line-height: 0; position: relative; flex-shrink: 0; font-size: 9.789px; color: #fff; white-space: nowrap; }
+.steps-layer-22 { line-height: 15.383px; }
+.steps-layer-23 { position: absolute; background: var(--green,#55863d); align-content: stretch; display: flex; height: 16.082px; align-items: center; justify-content: center; left: 166.41px; padding-inline: 11.187px; padding-block: 3.496px; border-radius: 6992.085px; top: 65.03px; width: 87.401px; }
+.steps-layer-24 { word-break: break-word; display: flex; flex-direction: column; font-family: var(--system); font-weight: 400; justify-content: center; line-height: 0; position: relative; flex-shrink: 0; font-size: 9.789px; color: #fff; white-space: nowrap; }
+.steps-layer-25 { line-height: 15.383px; }
+.steps-layer-26 { position: absolute; backdrop-filter: blur(1.398px); background: rgba(95,163,200,0.6); left: 232.84px; overflow: clip; border-radius: 69.921px; width: 20.976px; height: 20.976px; top: 11.89px; }
+.steps-layer-27 { position: absolute; inset: 11.67% 10.29% 8.33% 9.71%; }
+.steps-layer-28 { position: absolute; display: block; inset: 0; max-width: none; width: 100%; height: 100%; }
+.steps-layer-29 { position: absolute; backdrop-filter: blur(4.09px); background: rgba(237,237,237,0.3); align-content: stretch; display: flex; align-items: center; justify-content: center; left: 15.38px; padding-inline: 2.098px; padding-block: 0.699px; border-radius: 11.187px; width: 20.976px; height: 20.976px; top: 14.68px; }
+.steps-layer-30 { word-break: break-word; display: flex; flex-direction: column; font-family: var(--system); font-weight: 400; justify-content: center; line-height: 0; position: relative; flex-shrink: 0; font-size: 9.789px; color: #fff; white-space: nowrap; }
+.steps-layer-31 { line-height: 1.1; }
