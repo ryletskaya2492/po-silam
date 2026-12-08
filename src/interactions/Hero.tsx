@@ -2,13 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { asset } from "../assets";
 
-const links = [
-  ["о нас", "o-nas"],
-  ["Преимущества", "preimushchestva"],
-  ["Как работаем", "kak-rabotaem"],
-  ["отзывы", "istorii"],
-  ["вопросы", "voprosy"],
-];
+import { navigationLinks } from "../navigation";
+
+const [contactsLabel, contactsId] = navigationLinks[navigationLinks.length - 1];
 
 export function Navigation() {
   const [expanded, setExpanded] = useState(false);
@@ -20,14 +16,14 @@ export function Navigation() {
         onClick={() => setExpanded(value => !value)}>{expanded ? "Закрыть" : "Меню"}</button>
       <div id="page-links" className="page-links" data-expanded={expanded}>
         <div className="section-links">
-          {links.map(([label, id], index) => (
+          {navigationLinks.slice(0, -1).map(([label, id], index) => (
             <span key={id}>
               {index > 0 && <span className="navigation-divider" aria-hidden="true"> / </span>}
               <a href={`#${id}`} onClick={() => setExpanded(false)}>{label}</a>
             </span>
           ))}
         </div>
-        <a href="#kontakty" onClick={() => setExpanded(false)}>Контакты</a>
+        <a href={`#${contactsId}`} onClick={() => setExpanded(false)}>{contactsLabel}</a>
       </div>
     </nav>
   );

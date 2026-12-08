@@ -154,7 +154,7 @@ button { border: 0; padding: 0; background: none; cursor: pointer; }
 .story-review, .story-activity { font-size: 18px; letter-spacing: -.9px; }
 .story-review { font-style: italic; }
 .story-activity { opacity: .5; white-space: pre-line; }
-.demo-label { color: #466c33; font-size: 13px; }
+.story-caption { position: absolute; top: 820px; left: 37px; color: #54634f; font-size: 13px; }
 .story-name { position: absolute; top: 430px; left: 887px; line-height: 1.2; font-size: 151px; letter-spacing: -.05em; color: rgb(85 134 61 / .3); white-space: nowrap; }
 .story-name .flip-glyph { pointer-events: auto; }
 .story-name sup { font-size: .5em; vertical-align: top; letter-spacing: -.05em; }

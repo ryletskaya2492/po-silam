@@ -61,7 +61,6 @@ export function Gallery() {
           <img src={photoUrl(current.photo)} alt={current.category} />
         </div>
         <div className="story-copy">
-          {current.demo && <p className="demo-label">Демонстрационная история · {current.category}</p>}
           <h3>{current.title}</h3>
           <p className="story-review">{current.text}</p>
           <p className="story-activity">{current.activity}</p>
@@ -101,6 +100,7 @@ export function Gallery() {
           );
         })}
       </div>
+      <p className="story-caption">Иллюстративные истории</p>
     </div>
   );
 }

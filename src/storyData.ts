@@ -9,11 +9,10 @@ interface Story {
   title: string;
   text: string;
   activity: string;
-  demo?: boolean;
 }
 
 function example(photo: number, category: Story["category"], name: string, age: number, title: string, text: string, activity: string): Story {
-  return { photo, category, name, age, title, text: `«${text}».`, activity, demo: true };
+  return { photo, category, name, age, title, text: `«${text}».`, activity };
 }
 
 // The source order matches the thumbnail strip in Figma.

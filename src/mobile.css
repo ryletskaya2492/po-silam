@@ -79,9 +79,10 @@
   .story-arrows button { min-height: 44px; }
   .story-categories { position: relative; top: auto; left: auto; flex-wrap: wrap; gap: 0 8px; padding-right: 52px; font-size: 12px; }
   .story-categories button { min-height: 32px; }
-  .story-counter { right: 0; top: auto; bottom: 106px; font-size: 12px; }
+  .story-counter { right: 0; top: auto; bottom: 132px; font-size: 12px; }
   .story-thumbnails { position: relative; inset: auto; margin-top: 7px; }
   .story-thumbnails button { flex-basis: 68px; height: 94px; }
+  .story-caption { position: static; margin-top: 9px; font-size: 12px; }
 
   .design-page #voprosy { padding-top: 130px; padding-bottom: 12px; }
   #voprosy .faq-layer-1 { left: 16px; top: 4px; }
@@ -111,8 +112,8 @@
   #kontakty .footer-layer-1 { font-size: clamp(26px, 8vw, 60px); letter-spacing: -.03em; }
   #kontakty .footer-layer-1 { left: 16px; top: 184px; }
   #kontakty .footer-layer-3 { left: 16px; top: 88px; width: 164px; height: 85px; }
-  #kontakty .footer-layer-6 { left: 16px; top: 9px; font-size: 12px; gap: 0; }
-  #kontakty .footer-layer-9 { left: 57%; top: 100px; font-size: 12px; gap: 0; }
+  #kontakty .footer-navigation { left: 16px; top: 9px; grid-template-columns: max-content max-content; font-size: 12px; line-height: 15px; gap: 1px 9px; }
+  #kontakty .footer-year { left: 57%; top: 100px; font-size: 12px; }
   #kontakty .footer-layer-12 { left: 57%; top: 9px; font-size: 13px; gap: 0; }
   #kontakty .footer-layer-15 { left: calc(57% + 82px); }
   #kontakty .footer-layer-20 { left: calc(57% + 37px); }

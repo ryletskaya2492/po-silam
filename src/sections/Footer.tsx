@@ -1,6 +1,7 @@
 import { asset } from "../assets";
 import { FlipGlyph } from "../interactions/FlipGlyph";
 
+import { navigationLinks } from "../navigation";
 import "./Footer.css";
 
 const imgRectangle37 = asset("imgRectangle37.webp");
@@ -17,22 +18,10 @@ export function Footer() {
             <img alt="" loading="lazy" className="footer-layer-5" src={imgRectangle37} />
           </div>
         </div>
-        <div className="footer-layer-6" data-node-id="1098:270" data-name="Авторы — Auto Layout">
-          <p className="footer-layer-7" data-node-id="1096:17939">
-            Выполнила: Рылецкая Анна
-          </p>
-          <p className="footer-layer-8" data-node-id="1096:17940">
-            Куратор: Ноздрин Федор
-          </p>
-        </div>
-        <div className="footer-layer-9" data-node-id="1098:271" data-name="Школа и год — Auto Layout">
-          <p className="footer-layer-10" data-node-id="1096:17941">
-            hse art and design
-          </p>
-          <p className="footer-layer-11" data-node-id="1096:17942">
-            2026
-          </p>
-        </div>
+        <nav className="footer-navigation" aria-label="Навигация в подвале">
+          {navigationLinks.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        </nav>
+        <p className="footer-year" data-node-id="1096:17942">2026</p>
         <div className="footer-layer-12" data-node-id="1098:272" data-name="Контакты — Auto Layout">
           <p className="footer-layer-13" data-node-id="1096:17943">
             ВКОНТАКТЕ
