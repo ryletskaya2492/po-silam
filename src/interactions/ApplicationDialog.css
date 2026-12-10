@@ -1,4 +1,5 @@
-html:has(.application-dialog[open]) {
+html:has(.application-dialog[open]),
+html.lenis.lenis-stopped:has(.application-dialog[open]) {
   overflow: hidden;
   scrollbar-gutter: stable;
 }
@@ -9,9 +10,8 @@ html:has(.application-dialog[open]) {
   max-width: none;
   max-height: calc(100dvh - 32px);
   margin: auto;
-  padding: clamp(18px, 5vw, 32px);
-  overflow: auto;
-  overscroll-behavior: contain;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid #bdc9b8;
   border-radius: 20px;
   background: var(--paper);
@@ -22,6 +22,13 @@ html:has(.application-dialog[open]) {
 .application-dialog[open] { animation: application-in 200ms ease-out both; }
 .application-dialog::backdrop { background: rgb(26 26 26 / 32%); }
 .application-dialog[open]::backdrop { animation: application-shade 200ms ease-out both; }
+
+.application-dialog-scroll {
+  max-height: calc(100dvh - 34px);
+  padding: clamp(18px, 5vw, 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
 
 .application-dialog-header {
   display: flex;

@@ -13,7 +13,7 @@ export function ApplicationDialog() {
       <button ref={trigger} type="button" className="hero-cta" aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}>ПОДОБРАТЬ ВАРИАНТЫ</button>
       {createPortal(
-        <dialog ref={dialog} className="application-dialog" aria-labelledby={title}
+        <dialog ref={dialog} className="application-dialog" data-lenis-prevent aria-labelledby={title}
           onClose={() => trigger.current?.focus({ preventScroll: true })}
           onClick={event => {
             if (event.target !== event.currentTarget) return;
@@ -23,12 +23,14 @@ export function ApplicationDialog() {
               event.currentTarget.close();
             }
           }}>
-          <div className="application-dialog-header">
-            <h2 id={title}>Подобрать варианты</h2>
-            <button type="button" className="application-dialog-close" aria-label="Закрыть"
-              onClick={() => dialog.current?.close()}>×</button>
+          <div className="application-dialog-scroll">
+            <div className="application-dialog-header">
+              <h2 id={title}>Подобрать варианты</h2>
+              <button type="button" className="application-dialog-close" aria-label="Закрыть"
+                onClick={() => dialog.current?.close()}>×</button>
+            </div>
+            <ApplicationForm source="modal" />
           </div>
-          <ApplicationForm source="modal" />
         </dialog>,
         document.body,
       )}

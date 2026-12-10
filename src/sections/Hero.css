@@ -1,4 +1,4 @@
-#nachalo { --section-left: 0px; --section-width: 1440px; height: 895px; margin-bottom: 60px; }
+#nachalo { --section-left: 0px; --section-width: 100%; height: 100svh; margin-bottom: 25px; }
 .hero-layer-1 { position: absolute; height: 430.5px; left: 956px; top: 303px; width: 286px; }
 .hero-layer-2 { position: absolute; inset: 0 -0.1% 0 -0.16%; }
 .hero-layer-3 { display: block; max-width: none; width: 100%; height: 100%; }
@@ -25,3 +25,44 @@
 .hero-layer-27 { height: 214px; position: relative; width: 219px; }
 .hero-layer-28 { position: absolute; inset: -0.23%; }
 .hero-layer-29 { display: block; max-width: none; width: 100%; height: 100%; }
+
+.hero-visual { position: absolute; inset: 0; pointer-events: none; }
+
+@media (min-width: 901px) {
+  #nachalo {
+    min-height: 460px;
+    /* The asset includes a transparent border around the visible athlete. */
+    --athlete-width: calc(1.055 * min(91vw, (100vw - 365px) / .91, (max(460px, 100svh) - 87px) * 1.2917, 1650px));
+  }
+  #nachalo .main-navigation { left: 33.472%; right: 20px; width: auto; }
+  #nachalo .hero-layer-10 { right: 12px; width: auto; }
+  #nachalo .hero-layer-17 { top: auto; bottom: 150px; z-index: 2; }
+  #nachalo .hero-cta { top: auto; bottom: 84px; }
+
+  #nachalo .hero-athlete {
+    width: var(--athlete-width);
+    height: auto;
+    left: clamp(12px, max(55% - .385 * var(--athlete-width), 332px - .1 * var(--athlete-width)), calc(100% - .91 * var(--athlete-width) - 12px));
+    top: calc(50% + 27.5px - .3871 * var(--athlete-width));
+  }
+
+  #nachalo :is(.hero-layer-18,.hero-layer-19,.hero-layer-20,.hero-layer-21,.hero-layer-22,.hero-layer-23,.hero-layer-24) { z-index: 2; }
+  .hero-layer-18 { left: 3.89%; top: 20%; }
+  .hero-layer-19 { left: 7.22%; top: 22.26%; }
+  .hero-layer-20 { left: 24.65%; top: 52.47%; }
+  .hero-layer-21 { left: 29.31%; top: 55.38%; }
+  .hero-layer-22 { left: 57.08%; top: 82.58%; }
+  .hero-layer-23 { left: 60.49%; top: 80.11%; }
+  .hero-layer-24 { left: 88.4%; top: 32.04%; }
+  .hero-layer-1 { left: 66.39%; top: 32.58%; width: 19.86%; height: 46.29%; }
+  .hero-layer-4 { left: 36.63%; top: 57.69%; width: 19.72%; height: 24.68%; }
+  .hero-layer-5, .hero-layer-6 { width: 100%; height: 100%; }
+  .hero-layer-25 { left: 10.76%; top: 25.38%; width: 16.36%; height: 25.81%; }
+  .hero-layer-26 { width: 100%; height: 100%; }
+  .hero-layer-27 { width: 100%; height: 100%; }
+}
+
+@media (min-width: 901px) and (max-height: 600px) {
+  #nachalo .hero-layer-17 { bottom: 94px; }
+  #nachalo .hero-cta { bottom: 28px; }
+}

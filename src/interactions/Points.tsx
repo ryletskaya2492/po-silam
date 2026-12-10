@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "../assets";
+import { usePointTrails } from "./PointTrails";
 import { originalPoints } from "../pointsData";
 
 const blocked = "a, button, input, textarea, select, label, summary, [role=button], [contenteditable], [data-no-point]";
 const referenceSize: Record<string, [number, number]> = {
-  nachalo: [1440, 895], "o-nas": [1440, 1154], preimushchestva: [1440, 969],
+  nachalo: [1440, 930], "o-nas": [1440, 1154], preimushchestva: [1440, 969],
   "kak-rabotaem": [1440, 1014], istorii: [1440, 859], voprosy: [1447, 861],
   kontakt: [1449, 1053], kontakty: [1440, 298],
 };
@@ -48,17 +49,28 @@ const originals: Point[] = Object.entries(originalPoints).flatMap(([section, poi
 
 export function Points({ children }: { children: ReactNode }) {
   const page = useRef<HTMLDivElement>(null);
+  const trails = usePointTrails();
+  const lastPoint = useRef<Point | null>(null);
   const gesture = useRef<{ id: number; x: number; y: number; scrollX: number; scrollY: number } | null>(null);
   const [custom, setCustom] = useState<Point[]>([]);
   const [cursor, setCursor] = useState<{ section: string; x: number; y: number } | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  const [heroArt, setHeroArt] = useState({ offset: 0, scale: 1 });
   const [sections, setSections] = useState<HTMLElement[]>([]);
   const [bounds, setBounds] = useState<Record<string, DOMRect>>({});
 
   useLayoutEffect(() => {
     const root = page.current!;
     const elements = [...root.querySelectorAll<HTMLElement>(".design-section")];
-    const measure = () => setBounds(Object.fromEntries(elements.map(element => [element.id, element.getBoundingClientRect()])));
+    const heroVisual = root.querySelector(".hero-visual");
+    const measure = () => {
+      const next = Object.fromEntries(elements.map(element => [element.id, element.getBoundingClientRect()]));
+      setBounds(next);
+      if (heroVisual && next.nachalo?.height) {
+        const visual = heroVisual.getBoundingClientRect();
+        setHeroArt({ offset: (visual.top - next.nachalo.top) / next.nachalo.height, scale: visual.height / next.nachalo.height });
+      }
+    };
     const observer = new ResizeObserver(measure);
     observer.observe(root);
     for (const element of elements) {
@@ -77,6 +89,7 @@ export function Points({ children }: { children: ReactNode }) {
 
   function begin(event: PointerEvent<HTMLDivElement>) {
     gesture.current = null;
+    trails.clearPreview.current();
     if (!event.isPrimary || event.button !== 0 || !(event.target instanceof Element) || event.target.closest(blocked)) return;
     gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, scrollX, scrollY };
   }
@@ -106,10 +119,13 @@ export function Points({ children }: { children: ReactNode }) {
       Math.hypot(clientX - box.left - point.x * box.width, clientY - box.top - point.y * box.height) < radius * 2);
     if (overlapsControl || overlapsPoint || clientX < box.left + radius || clientX > box.right - radius ||
       clientY < box.top + radius || clientY > box.bottom - radius) return false;
-    setCustom(previous => [...previous, {
+    const next = {
       id: crypto.randomUUID(), section: section.id,
       x: (clientX - box.left) / box.width, y: (clientY - box.top) / box.height,
-    }]);
+    };
+    if (lastPoint.current) trails.connect.current(lastPoint.current, next);
+    lastPoint.current = next;
+    setCustom(previous => [...previous, next]);
     return true;
   }
 
@@ -150,7 +166,9 @@ export function Points({ children }: { children: ReactNode }) {
   const defaultPoints = window.innerWidth <= 900 ? originals.map(point => {
     const index = Number(point.id.slice(point.id.lastIndexOf("-") + 1));
     const mobile = mobilePositions[point.section]?.[index];
-    return mobile ? { ...point, x: mobile[0], y: mobile[1] } : point;
+    if (!mobile) return point;
+    const y = point.section === "nachalo" ? heroArt.offset + mobile[1] * heroArt.scale : mobile[1];
+    return { ...point, x: mobile[0], y };
   }) : originals;
   const points = [...defaultPoints, ...custom].filter(point => bounds[point.section]);
   const position = (point: Point, axis: "x" | "y") => (
@@ -163,14 +181,27 @@ export function Points({ children }: { children: ReactNode }) {
   const numbers = new Map(numbered.map((point, index) => [point.id, custom.length ? index + 1 : point.originalNumber]));
 
   return (
-    <div className="design-page" ref={page} onPointerDown={begin} onPointerUp={finish}
+    <div className="site-page" ref={page} onPointerDown={begin} onPointerUp={finish}
       onKeyDown={handleKeyboard} onBlur={event => {
         if (event.target instanceof HTMLElement && event.target.matches(".design-section")) setCursor(null);
       }}
+      onPointerLeave={() => trails.clearPreview.current()}
       onPointerMove={event => {
+        if (lastPoint.current && event.target instanceof Node && page.current?.contains(event.target)) {
+          trails.preview.current(lastPoint.current, event.nativeEvent);
+        }
         const start = gesture.current;
         if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 7) gesture.current = null;
-      }} onPointerCancel={() => { gesture.current = null; }}>
+      }} onPointerCancel={() => {
+        gesture.current = null;
+        trails.clearPreview.current();
+      }}>
+      {createPortal(
+        <svg ref={trails.layer} className="point-trails" aria-hidden="true">
+          <line visibility="hidden" />
+        </svg>,
+        document.body,
+      )}
       <p className="visually-hidden" id="points-instructions">Нажмите Enter, чтобы выбрать место для новой точки.</p>
       <p className="visually-hidden" role="status">{announcement}</p>
       {children}

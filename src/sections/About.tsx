@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { asset } from "../assets";
 import { FlipGlyph } from "../interactions/FlipGlyph";
 
@@ -14,21 +15,35 @@ const imgVector173 = asset("imgVector173.svg");
 const imgVector172 = asset("imgVector172.svg");
 
 export function About() {
+  const section = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const element = section.current!;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      element.dataset.intro = "shown";
+      observer.disconnect();
+    }, { threshold: .12 });
+    element.dataset.intro = "waiting";
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="design-section" id="o-nas" aria-label="Кто мы">
-        <p className="about-layer-1" data-node-id="1096:17806">
+    <section ref={section} className="design-section" id="o-nas" aria-label="Кто мы">
+        <p className="about-layer-1" data-intro-line="0" data-node-id="1096:17806">
           Каждый КОГДА-то
         </p>
-        <p className="about-layer-2" data-node-id="1096:17807">
+        <p className="about-layer-2" data-intro-line="1" data-node-id="1096:17807">
           НАЧИНАЛ
         </p>
-        <p className="about-layer-3" data-node-id="1096:17808">
+        <p className="about-layer-3" data-intro-line="2" data-node-id="1096:17808">
           С САМОГО НУЛЯ
         </p>
-        <p className="about-layer-4" data-node-id="1096:17809">
+        <p className="about-layer-4" data-intro-line="4" data-node-id="1096:17809">
           НОВЫЙ СПОРТ — ЭТО НЕ ПРО ТО, ЧТО ВЫ УЖЕ УМЕЕТЕ, А ПРО ТО, ЧТО ВАМ ЕЩЕ ПРЕДСТОИТ ПОПРОБОВАТЬ
         </p>
-        <p className="about-layer-5" data-node-id="1096:17811">
+        <p className="about-layer-5" data-intro-line="5" data-node-id="1096:17811">
           «По силам» — медиа-сервис, который помогает находить новые виды спорта и активного досуга, выбирать занятия под свои интересы и возможности и решаться попробовать их впервые.
         </p>
         <p className="about-layer-6" data-node-id="1096:17812">
@@ -45,7 +60,7 @@ export function About() {
             Необязательно знать правила, иметь подготовку или сразу всё делать правильно
           </p>
         </div>
-        <p className="about-layer-11" data-node-id="1096:17815">И ошибалс<FlipGlyph>я</FlipGlyph></p>
+        <p className="about-layer-11" data-intro-line="3" data-node-id="1096:17815">И ошибалс<FlipGlyph>я</FlipGlyph></p>
         <div className="about-photos">
         <div className="about-layer-12" data-node-id="1096:17816">
           <img alt="" loading="lazy" className="about-layer-13" src={imgRectangle30} />

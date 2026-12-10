@@ -16,21 +16,27 @@ import { FAQ } from "./sections/FAQ";
 import { Contact } from "./sections/Contact";
 import { Footer } from "./sections/Footer";
 import { Points } from "./interactions/Points";
+import { useSmoothScroll } from "./interactions/SmoothScroll";
 import "./mobile.css";
 
 function App() {
+  useSmoothScroll();
   return (
     <Points>
       <main>
         <Hero />
-        <About />
-        <Benefits />
-        <Steps />
-        <Stories />
-        <FAQ />
-        <Contact />
+        <div className="design-page">
+          <About />
+          <Benefits />
+          <Steps />
+          <Stories />
+          <FAQ />
+          <Contact />
+        </div>
       </main>
-      <Footer />
+      <div className="design-page">
+        <Footer />
+      </div>
     </Points>
   );
 }

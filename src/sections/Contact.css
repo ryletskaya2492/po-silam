@@ -89,3 +89,32 @@
   0%, 89.189% { opacity: 1; animation-timing-function: ease-in-out; }
   to { opacity: 0; }
 }
+
+.contact-wheel {
+  /* Common circle centre fitted to the centres of the original photo tiles. */
+  --wheel-origin: 730.8px 1159px;
+}
+
+.contact-wheel, .contact-wheel-repeat {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--wheel-origin);
+}
+
+.contact-wheel-repeat { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #kontakt .contact-arc {
+    bottom: auto;
+    height: 790px;
+    overflow: clip;
+  }
+
+  .contact-wheel-repeat { display: block; }
+  .contact-wheel { animation: contact-wheel-turn 72s linear infinite paused; }
+  .contact-wheel[data-visible="true"] { animation-play-state: running; }
+}
+
+@keyframes contact-wheel-turn {
+  to { transform: rotate(-1turn); }
+}
